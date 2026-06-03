@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@source "./**/*.{ts,tsx,js,jsx,html}";
+
+* {
+  font-family: 'Quicksand', system-ui, sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ccfbf1 0%, #e0f2fe 100%);
+}
