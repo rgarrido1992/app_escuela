@@ -3,9 +3,10 @@ import InterestFocus from '../components/InterestFocus'
 import AchievementsList from '../components/AchievementsList'
 
 const stats = [
-  { emoji: '⏰', label: 'En aula',      value: '4h 30m', bg: 'bg-teal-50',   text: 'text-teal-600'  },
-  { emoji: '🎯', label: 'Actividades',  value: '6',      bg: 'bg-amber-50',  text: 'text-amber-600' },
-  { emoji: '⭐', label: 'Logros hoy',   value: '2/5',    bg: 'bg-rose-50',   text: 'text-rose-500'  },
+  { emoji: '⏰', label: 'En aula',      value: '4h 30m', bg: 'bg-teal-50',    text: 'text-teal-600'   },
+  { emoji: '🎯', label: 'Actividades',  value: '6',      bg: 'bg-amber-50',   text: 'text-amber-600'  },
+  { emoji: '⭐', label: 'Logros hoy',   value: '2 / 5',  bg: 'bg-violet-50',  text: 'text-violet-600' },
+  { emoji: '😊', label: 'Estado',       value: 'Feliz',  bg: 'bg-rose-50',    text: 'text-rose-500'   },
 ]
 
 const timeline = [
@@ -19,49 +20,49 @@ const timeline = [
 
 export default function HoyView() {
   return (
-    <div className="py-4 space-y-3">
-      {/* Stats strip */}
-      <div className="grid grid-cols-3 gap-2">
+    <div className="space-y-5">
+      {/* 4-col stats */}
+      <div className="grid grid-cols-4 gap-4">
         {stats.map(({ emoji, label, value, bg, text }) => (
-          <div key={label} className={`${bg} rounded-2xl p-3 text-center`}>
-            <div className="text-xl mb-1">{emoji}</div>
-            <div className={`text-sm font-bold ${text}`}>{value}</div>
-            <div className="text-[10px] text-slate-400 font-medium">{label}</div>
+          <div key={label} className={`${bg} rounded-2xl p-4 flex items-center gap-3`}>
+            <span className="text-3xl">{emoji}</span>
+            <div>
+              <div className={`text-lg font-bold ${text}`}>{value}</div>
+              <div className="text-xs text-slate-400 font-medium">{label}</div>
+            </div>
           </div>
         ))}
       </div>
 
-      {/* Thermometer — full width, interactive */}
-      <EmotionalThermometer />
-
-      {/* Two-column grid */}
-      <div className="grid grid-cols-2 gap-3">
+      {/* 3-col main grid */}
+      <div className="grid grid-cols-3 gap-4">
+        <EmotionalThermometer />
         <InterestFocus />
         <AchievementsList />
       </div>
 
-      {/* Activity timeline — horizontal scroll */}
-      <div className="bg-white rounded-2xl p-4 shadow-sm">
-        <h2 className="text-xs font-bold text-teal-600 uppercase tracking-wide mb-3">
+      {/* Timeline — full width, items in a row */}
+      <div className="bg-white rounded-2xl p-5 shadow-sm">
+        <h2 className="text-xs font-bold text-teal-600 uppercase tracking-wide mb-4">
           📅 Rutina del día
         </h2>
-        <div className="flex gap-2 overflow-x-auto pb-1">
-          {timeline.map(({ time, label, emoji, done }) => (
-            <div
-              key={time}
-              className={`flex flex-col items-center gap-1 shrink-0 px-3 py-2 rounded-xl border ${
-                done
-                  ? 'bg-teal-50 border-teal-100'
-                  : 'bg-slate-50 border-slate-100'
-              }`}
-            >
-              <span className="text-lg">{emoji}</span>
-              <span className={`text-[10px] font-bold ${done ? 'text-teal-600' : 'text-slate-400'}`}>
-                {label}
-              </span>
-              <span className={`text-[9px] ${done ? 'text-teal-400' : 'text-slate-300'}`}>
-                {time}
-              </span>
+        <div className="flex items-center gap-2">
+          {timeline.map(({ time, label, emoji, done }, i) => (
+            <div key={time} className="flex items-center gap-2 flex-1">
+              <div className={`flex-1 flex flex-col items-center gap-1.5 py-3 rounded-xl border ${
+                done ? 'bg-teal-50 border-teal-100' : 'bg-slate-50 border-slate-100'
+              }`}>
+                <span className="text-2xl">{emoji}</span>
+                <span className={`text-xs font-bold ${done ? 'text-teal-600' : 'text-slate-400'}`}>
+                  {label}
+                </span>
+                <span className={`text-[10px] ${done ? 'text-teal-400' : 'text-slate-300'}`}>
+                  {time}
+                </span>
+              </div>
+              {i < timeline.length - 1 && (
+                <div className={`w-4 h-0.5 shrink-0 ${done ? 'bg-teal-200' : 'bg-slate-100'}`} />
+              )}
             </div>
           ))}
         </div>
